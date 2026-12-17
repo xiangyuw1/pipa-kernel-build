@@ -1,0 +1,10 @@
+c06f6bc10891c310b718bb949aa84bb541dc5376b20ce8416417e81eedeb9281  deps/bindgen_0.71.1-6_amd64.deb
+81042b8c0c3eb63699aa7d0763dceedc675a747d9f5cfebf914b4160233f411e  deps/erofs-utils_1.8.6-1_amd64.deb
+db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57  deps/libllvm19_1%3a19.1.7-3+b1_amd64.deb
+880a7ccc84ac9ed5964379ff2f2c2de2763dc87cb2c812963cefb44008306587  deps/libstd-rust-1.85_1.85.1+dfsg1-1+deb13u1_amd64.deb
+f10847d21f156e700c16fede486e404d078183197187406b4b512ccc92468adb  deps/libstd-rust-dev_1.85.1+dfsg1-1+deb13u1_amd64.deb
+96d75361e517f4f5178c83d297ef2ebfd527c9ea845848c5de6e631e59a78fa8  deps/rust-src_1.85.1+dfsg1-1+deb13u1_all.deb
+8dc8db527ef0e4e64c1361281c123c461b768c148d5308f841ef47c7b90b19d4  deps/rustc_1.85.1+dfsg1-1+deb13u1_amd64.deb
+ad4bc5e4e496a1c1a263fcc5738c7dd745688b3ae19d9ce255ecfc365a359fa9  reference/boot.img
+5e521ac5dd20f65db270f6dd57063981d79ba672c1e63ec85f3f51d9cf88563a  reference/vendor_boot.img
+bb04d9f7f8c66fd79cc778edae93b1736310d0bf6fcde26f3fa732542f04f5ed  reference/vendor_dlkm.img

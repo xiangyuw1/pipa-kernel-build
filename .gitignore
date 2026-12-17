@@ -1,0 +1,14 @@
+# Keep local inputs, toolchains, signing material and build outputs private.
+/*
+!/.gitignore
+!/.gitmodules
+!/README.md
+!/build.sh
+!/check-modules.py
+!/env.sh
+!/package.sh
+!/setup.sh
+!/backup.sh
+!/inputs.sha256
+!/firmware.tsv
+!/external-drivers

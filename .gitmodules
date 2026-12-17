@@ -1,0 +1,3 @@
+[submodule "external-drivers"]
+	path = external-drivers
+	url = ../pipa-external-drivers.git
