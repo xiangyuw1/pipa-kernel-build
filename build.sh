@@ -40,7 +40,7 @@ make -C "$(pwd)/out-pipa/dev" \
   MO="$(pwd)/out-pipa/ksu-lkm" \
   CONFIG_KSU=m \
   KSU_GIT_VERSION_VALID=1 \
-  KSU_GIT_VERSION="${KSU_GIT_VERSION:-2450}" \
+  KSU_GIT_VERSION="${KSU_GIT_VERSION:-2767}" \
   KBUILD_MODPOST_WARN=1 \
   -j"${JOBS:-14}" modules
 
