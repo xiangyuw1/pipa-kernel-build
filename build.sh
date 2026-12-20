@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source out-pipa/env.sh
+check_boot_tools
 
 mkdir -p out-pipa/dev
 cp arch/arm64/configs/pipa_defconfig out-pipa/dev/.config

@@ -2,7 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source out-pipa/env.sh
+check_boot_tools
 cd out-pipa
+test -s ksu-lkm/kernelsu.ko || {
+  echo "Missing kernelsu.ko. Run bash out-pipa/build.sh first." >&2
+  exit 1
+}
 
 grep '  reference/' inputs.sha256 | sha256sum -c -
 
@@ -98,12 +103,27 @@ print(f"Verified {dist}/vendor_dlkm.img: {(dist / 'vendor_dlkm.img').stat().st_s
 PY
 
 python3 check-modules.py
-if [ -f ksu-lkm/kernelsu.ko ]; then
-  cp ksu-lkm/kernelsu.ko "$dist"/kernelsu-lkm-pipa-6.18.ko
-  llvm-strip-20 --strip-debug "$dist"/kernelsu-lkm-pipa-6.18.ko
-  chmod 0644 "$dist"/kernelsu-lkm-pipa-6.18.ko
-  dev/scripts/sign-file sha512 dev/certs/signing_key.pem dev/certs/signing_key.x509 "$dist"/kernelsu-lkm-pipa-6.18.ko
-fi
+module="$dist/kernelsu-lkm-pipa-6.18.ko"
+cp ksu-lkm/kernelsu.ko "$module"
+llvm-strip-20 --strip-debug "$module"
+chmod 0644 "$module"
+dev/scripts/sign-file sha512 dev/certs/signing_key.pem dev/certs/signing_key.x509 "$module"
+
+# Patch a separate boot with the signed module from this build.
+ksud boot-patch --arch aarch64 --boot "$PWD/$dist/boot.img" \
+  --module "$PWD/$module" --out "$PWD/$dist" --out-name boot-ksu.img
+
+unpack_bootimg --boot_img "$dist/boot-ksu.img" --out verify/boot-ksu >/dev/null
+cmp verify/boot/kernel verify/boot-ksu/kernel
+(cd verify/boot-ksu && gzip -dc ramdisk | cpio -i init kernelsu.ko)
+cmp "$module" verify/boot-ksu/kernelsu.ko
+test -x verify/boot-ksu/init
+
 cp dev/.config "$dist"/kernel.config
-(cd "$dist" && sha256sum boot.img vendor_boot.img vendor_dlkm.img $( [ -f kernelsu-lkm-pipa-6.18.ko ] && echo kernelsu-lkm-pipa-6.18.ko ) kernel.config > SHA256SUMS && sha256sum -c SHA256SUMS)
+(
+  cd "$dist"
+  sha256sum boot.img boot-ksu.img vendor_boot.img vendor_dlkm.img \
+    kernelsu-lkm-pipa-6.18.ko kernel.config > SHA256SUMS
+  sha256sum -c SHA256SUMS
+)
 echo "GPU profile $GPU_PROFILE packaged in out-pipa/$dist"

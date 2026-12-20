@@ -13,3 +13,14 @@ case "$GPU_PROFILE" in
   *) echo "Invalid GPU_PROFILE '$GPU_PROFILE' (expected stock or konabess)" >&2; return 2 ;;
 esac
 export PIPA_DTB
+
+check_boot_tools() {
+  local tool
+  export PATH="$PATH:$HOME/.local/bin:$HOME/magiskboot"
+  for tool in ksud magiskboot cpio; do
+    command -v "$tool" >/dev/null || {
+      echo "Missing $tool. See out-pipa/README.md" >&2
+      return 1
+    }
+  done
+}

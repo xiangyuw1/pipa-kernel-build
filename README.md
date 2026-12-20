@@ -8,6 +8,18 @@ kernel build directory and module staging area.
 | `bash out-pipa/build.sh` | Stock speed bins | `out-pipa/dist/stock/` |
 | `GPU_PROFILE=konabess bash out-pipa/build.sh` | 683 / 610 / 510 / 410 / 335 MHz | `out-pipa/dist/konabess/` |
 
+Each build produces two boot images in the selected directory. Use
+`boot.img` for the original ramdisk or `boot-ksu.img` for KernelSU LKM.
+Both use the same kernel and the same companion vendor images. Packaging
+checks the patched kernel and signed module byte-for-byte and includes
+both images in `SHA256SUMS`.
+
+Install [KernelSU ksud](https://github.com/tiann/KernelSU/releases/tag/v3.3.2)
+(`ksud-x86_64-unknown-linux-musl`, tested with v3.3.2) as
+`~/.local/bin/ksud` and place the Linux host build of `magiskboot` in
+`~/magiskboot/magiskboot`. Both tools can also be on PATH. Make both
+executable. The build uses the ARM64 init bundled with ksud.
+
 Use `GPU_PROFILE=stock` to override an exported profile. Each build replaces
 the selected output directory and verifies the packaged images. The GPU
 table lives in the DTB inside `vendor_boot.img`. The optional KonaBess
