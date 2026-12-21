@@ -77,3 +77,15 @@ source out-pipa/env.sh
 make O=out-pipa/dev qcom/sm8250-xiaomi-pipa.dtb
 make O=out-pipa/dev qcom/sm8250-xiaomi-pipa-konabess.dtb
 ```
+
+## Optional KernelSU repack with a separate init
+
+The normal build already produces `boot-ksu.img`. To repack an existing build
+with a specific ARM64 init, place the host executable
+`ksud-x86_64-unknown-linux-musl` and `ksuinit-aarch64` in `out-pipa/dist/ksu/`.
+Make magiskboot available on PATH or in `~/magiskboot/`.
+
+From the kernel root, run `bash out-pipa/pack-ksu.sh stock` or
+`bash out-pipa/pack-ksu.sh konabess`. The script checks the selected profile's
+SHA256SUMS, then writes `boot-<profile>-ksu.img` and its checksum in
+`out-pipa/dist/ksu/`. Keep the binaries and images local.
