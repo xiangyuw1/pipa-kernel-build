@@ -30,8 +30,13 @@ stability depends on the individual device.
 
 The kernel, `pipa-kernel-build.git` and `pipa-external-drivers.git` use
 sibling URLs. Clone the kernel with `--recurse-submodules`. The kernel
-pins this repository at `out-pipa`, which pins the camera source at
+pins this repository at `out-pipa`, which pins the camera and Codec2 sources at
 `external-drivers`. Commit changes from the innermost repository outwards.
+
+HDR KernelSU packages are built separately in the sibling `pipa-hdr`
+repository. Keep the standalone decoder and stock Composer inputs in
+`out-pipa/codec-build/`; module ZIPs now go to `pipa-hdr/dist/`. See
+[HDR integration](external-drivers/docs/HDR.md) for the migration map.
 
 Use a Debian 13 amd64 host with LLVM 20 available from the configured
 APT repositories. Install the host tools before working offline.
